@@ -10,20 +10,72 @@
   }
 %}
 {% set classes = {
-    "Bard": "Troubadour,Wordsmith",
-    "Druid": "Warden of the Elements,Warden of Renewal",
-    "Guardian": "Stalwart,Vengeance",
-    "Ranger": "Beastbound,Wayfinder",
-    "Rogue": "Nightwalker,Syndicate",
-    "Seraph": "Divine Wielder,Winged Sentinel",
-    "Sorcerer": "Elemental Origin,Primal Origin",
-    "Warrior": "Call of the Brave,Call of the Slayer",
-    "Wizard": "School of Knowledge,School of War"
-  }
-%}
+  "Assassin": "Executioner's Guild,Poisoner's Guild",
+  "Bard": "Troubadour,Wordsmith",
+  "Brawler": "Juggernaut,Martial Artist",
+  "Druid": "Warden of the Elements,Warden of Renewal",
+  "Guardian": "Stalwart,Vengeance",
+  "Ranger": "Beastbound,Wayfinder",
+  "Rogue": "Nightwalker,Syndicate",
+  "Seraph": "Divine Wielder,Winged Sentinel",
+  "Sorcerer": "Elemental Origin,Primal Origin",
+  "Warlock": "Pact of the Endless,Pact of the Wrathful",
+  "Warrior": "Call of the Brave,Call of the Slayer",
+  "Witch": "Hedge,Moon",
+  "Wizard": "School of Knowledge,School of War"
+} %}
 {% set domains = [ "Arcana", "Blade", "Bone", "Codex", "Grace", "Midnight", "Sage", "Splendor", "Valor" ] %}
-{% set ancestries = [ "Clank", "Drakona", "Dwarf", "Elf", "Faerie", "Faun", "Firbolg", "Fungril", "Galapa", "Giant", "Goblin", "Halfling", "Human", "Infernis", "Katari", "Orc", "Ribbet", "Simiah" ] %}
-{% set communities = { "Highborne" : 1553645, "Loreborne" : 1553647, "Orderborne" : 1553650, "Ridgeborne" : 1553651, "Seaborne" : 1553653, "Slyborne" : 1553654, "Underborne" : 1553655, "Wanderborne" : 1553656, "Wildborne" : 1553657 } %}
+{% set ancestries = {
+  "Aetheris": 1725348,
+  "Clank": 1553696,
+  "Drakona": 1553697,
+  "Dwarf": 1553698,
+  "Elf": 1553700,
+  "Emberkin": 1725351,
+  "Earthkin": 1725350,
+  "Faerie": 1553703,
+  "Faun": 1553704,
+  "Firbolg": 1553706,
+  "Fungril": 1553708,
+  "Galapa": 1553710,
+  "Giant": 1553711,
+  "Gnome": 1725355,
+  "Goblin": 1553713,
+  "Halfling": 1553714,
+  "Human": 1553716,
+  "Infernis": 1553717,
+  "Katari": 1553722,
+  "Orc": 1553724,
+  "Ribbet": 1553727,
+  "Simiah": 1553728,
+  "Skykin": 1725352,
+  "Tidekin": 1725353
+} %}
+{% set communities = {
+  "Duneborne" : 1725356,
+  "Freeborne": 1725357,
+  "Frostborne": 1725358,
+  "Hearthborne": 1725359,
+  "Reborne": 1725360,
+  "Warborne": 1725361,
+  "Highborne" : 1553645,
+  "Loreborne" : 1553647,
+  "Orderborne" : 1553650,
+  "Ridgeborne" : 1553651,
+  "Seaborne" : 1553653,
+  "Slyborne" : 1553654,
+  "Underborne" : 1553655,
+  "Wanderborne" : 1553656,
+  "Wildborne" : 1553657
+} %}
+{% set transformations = {
+  "Demigod" : 1725364,
+  "Ghost" : 1725366,
+  "Reanimated" : 1725367,
+  "Shapeshifter" : 1725368,
+  "Vampire" : 1725369,
+  "Werewolf" : 1725370
+} %}
 <div class='container-fluid sheet-daggerheart form {{theme}}'>
   <div class='row'>
     <div class='col-12 col-md-8'>
@@ -37,7 +89,10 @@
               {% set x = variables.community|default %}<input value='{{x}}' list='communities' class='form-control ivar ivar-community' id='community' name='community' />{{ _self.genList(communities|keys, 'communities', x) }}
             </td></tr>
             <tr><th class='ilbl ev ilbl-ancestry'><label for='ancestry'><a href='/community/rpg/system/dheart?template=18338' target='_new'>Ancestry</a></label></th><td class='ivar ev ivar-ancestry'>
-              {% set x = variables.ancestry|default %}<input value='{{x}}' list='ancestries' class='form-control ivar ivar-ancestry' id='ancestry' name='ancestry' />{{ _self.genList(ancestries, 'ancestries', x) }}
+              {% set x = variables.ancestry|default %}<input value='{{x}}' list='ancestries' class='form-control ivar ivar-ancestry' id='ancestry' name='ancestry' />{{ _self.genList(ancestries|keys, 'ancestries', x) }}
+            </td></tr>
+            <tr><th class='ilbl ev ilbl-transformation'><label for='transformation'><a href='/community/rpg/system/dheart?template=18338' target='_new'>Transformation</a></label></th><td class='ivar ev ivar-transformation'>
+              {% set x = variables.transformation|default %}<input value='{{x}}' list='transformations' class='form-control ivar ivar-transformation' id='transformation' name='transformation' />{{ _self.genList(transformations|keys, 'transformations', x) }}
             </td></tr>
             <tr><th class='ilbl od ilbl-class'><label for='class'>Class</label></th><td class='ivar od ivar-class'>
               {% set x = variables.class|default %}<input value='{{variables.class|default}}' list='classes' class='form-control ivar ivar-class' id='class' name='class' type='text' />{{ _self.genList(classes|keys, 'classes', x) }}
@@ -48,7 +103,6 @@
               </td></tr>
             <tr><th class='ilbl od ilbl-level'><label for='level'>Level</label></th><td class='ivar od ivar-level'><input value='{{variables.level|default(1)}}' class='form-control ivar ivar-level c' id='level' name='level' type='number' /></td></tr>
             <tr><th class='ilbl ev ilbl-img'><label for='img'>Portrait</label></th><td class='ivar ev ivar-img'><input value='{{variables.img|default}}' class='form-control ivar ivar-img c' id='img' name='img' type='number' placeholder='WA Image-ID'/></td></tr>
-
             <tr><th class='ilbl od ilbl-theme'><label for='theme'>Theme/Style for the sheet</label></th><td class='ivar {{eo}} ivar-theme'>
               <select class='form-control ivar ivar-theme c' id='theme' name='theme'>
                 <option value='vivid' {% if variables.theme|default == 'vivid' %}selected='selected' {% endif %} > vivid </option>
@@ -295,7 +349,7 @@
       <div class='card gold' id='card-gold'>
         <div class='card-header gold'>Gold</div>
         <div class='card-body of'>
-          Handfuls: 
+          Handfuls:
             {% for i in 1..9 %}
               {% set id = i %}{% if id < 10 %}{% set id = '0' ~ id %}{% endif %}{% if id < 100 %}{% set id = '0' ~ id %}{% endif %}
               {% set eo = 'od' %}{% if id is even %}{% set eo = 'ev' %}{% endif %}
