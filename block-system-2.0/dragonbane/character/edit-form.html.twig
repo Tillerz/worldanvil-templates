@@ -39,7 +39,7 @@
     'grip' : 'Grip',
     'dmg' : 'DMG',
     'rng' : 'RNG',
-    'dur' : 'dur.',
+    'dur' : 'Dur.',
     'features' : 'Features',
     'armor' : 'Armor',
     'armor name' : 'Name',
@@ -433,6 +433,7 @@ set weapon_skills = {
                     <table class='table'>
                         <tr><th class='ilbl {{eo}} ilbl-armor-name pt'> {{ tr[lang]['name'] }} </th><td class='ivar {{eo}} ivar-armor-name'><input value='{{variables.armor_name|default}}' class='form-control ivar ivar-armor-name' id='armor_name' name='armor_name' type='text' placeholder='eg Plate Armor' /></td></tr>
                         <tr><th class='ilbl {{eo}} ilbl-armor-rating pt'> {{ tr[lang]['rating'] }} </th><td class='ivar {{eo}} ivar-armor-rating'><input value='{{variables.armor_rating|default}}' class='form-control ivar ivar-armor-rating' id='armor_rating' name='armor_rating' type='number' placeholder='6' /></td></tr>
+                        <tr><th class='ilbl {{eo}} ilbl-armor-dur pt'> {{ tr[lang]['dur'] }} </th><td class='ivar {{eo}} ivar-armor-dur'><input value='{{variables.armor_dur|default}}' class='form-control ivar ivar-armor-dur' id='armor_dur' name='armor_dur' type='number' placeholder='24' /></td></tr>
                         <tr><th class='ilbl {{eo}} ilbl-armor-bane-acrobatics'> {{ tr[lang]['bane'] }}: {{ tr[lang]['acrobatics'] }} </th><td class='ivar {{eo}} ivar-armor-bane-acrobatics c'><input value='0' id='armor_bane_acrobatics' name='armor_bane_acrobatics' type='hidden' /><input value='1' {% if variables.armor_bane_acrobatics|default > 0 %} checked='checked'{% endif %} id='armor_bane_acrobatics' name='armor_bane_acrobatics' type='checkbox' /></td></tr>
                         <tr><th class='ilbl {{eo}} ilbl-armor-bane-evade'> {{ tr[lang]['bane'] }}: {{ tr[lang]['evade'] }} </th><td class='ivar {{eo}} ivar-armor-bane-evade c'><input value='0' id='armor_bane_evade' name='armor_bane_evade' type='hidden' /><input value='1' {% if variables.armor_bane_evade|default > 0 %} checked='checked'{% endif %} id='armor_bane_evade' name='armor_bane_evade' type='checkbox' /></td></tr>
                         <tr><th class='ilbl {{eo}} ilbl-armor-bane-sneaking'> {{ tr[lang]['bane'] }}: {{ tr[lang]['sneaking'] }} </th><td class='ivar {{eo}} ivar-armor-bane-sneaking c'><input value='0' id='armor_bane_sneaking' name='armor_bane_sneaking' type='hidden' /><input value='1' {% if variables.armor_bane_sneaking|default > 0 %} checked='checked'{% endif %} id='armor_bane_sneaking' name='armor_bane_sneaking' type='checkbox' /></td></tr>
@@ -446,6 +447,7 @@ set weapon_skills = {
                     <table class='table'>
                         <tr><th class='ilbl {{eo}} ilbl-helmet-name pt'> {{ tr[lang]['name'] }} </th><td class='ivar {{eo}} ivar-helmet-name'><input value='{{variables.helmet_name|default}}' class='form-control ivar ivar-helmet-name' id='helmet_name' name='helmet_name' type='text' placeholder='eg Great Helm' /></td></tr>
                         <tr><th class='ilbl {{eo}} ilbl-helmet-rating pt'> {{ tr[lang]['rating'] }} </th><td class='ivar {{eo}} ivar-helmet-rating'><input value='{{variables.helmet_rating|default}}' class='form-control ivar ivar-helmet-rating' id='helmet_rating' name='helmet_rating' type='number' placeholder='2' /></td></tr>
+                        <tr><th class='ilbl {{eo}} ilbl-helmet-dur pt'> {{ tr[lang]['dur'] }} </th><td class='ivar {{eo}} ivar-helmet-dur'><input value='{{variables.helmet_dur|default}}' class='form-control ivar ivar-helmet-dur' id='helmet_dur' name='helmet_dur' type='number' placeholder='4' /></td></tr>
                         <tr><th class='ilbl {{eo}} ilbl-helmet-bane-awareness'> {{ tr[lang]['bane'] }}: {{ tr[lang]['awareness'] }} </th><td class='ivar {{eo}} ivar-helmet-bane-awareness c'><input value='0' id='helmet_bane_awareness' name='helmet_bane_awareness' type='hidden' /><input value='1' {% if variables.helmet_bane_awareness|default > 0 %} checked='checked'{% endif %} id='helmet_bane_awareness' name='helmet_bane_awareness' type='checkbox' /></td></tr>
                         <tr><th class='ilbl {{eo}} ilbl-helmet-bane-bows'> {{ tr[lang]['bane'] }}: {{ tr[lang]['bows'] }} </th><td class='ivar {{eo}} ivar-helmet-bane-bows c'><input value='0' id='helmet_bane_bows' name='helmet_bane_bows' type='hidden' /><input value='1' {% if variables.helmet_bane_bows|default > 0 %} checked='checked'{% endif %} id='helmet_bane_bows' name='helmet_bane_bows' type='checkbox' /></td></tr>
                     </table>
