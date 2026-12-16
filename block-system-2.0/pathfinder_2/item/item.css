@@ -113,7 +113,7 @@
  .c { text-align:center}
  .l { text-align:left!important; padding-right: 30px!important;}
  .b { font-weight: 800; color:black!important}
- .form-control { display:inline-flex; width:95%; color:black}
+ .form-control { display:inline-flex; width:95%; color:black !important }
  .form-short { width:100px; margin-right:20px}
  .form-medium { width:500px; margin-right:20px}
  .form-control,  .form-control:focus {

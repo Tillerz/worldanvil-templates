@@ -1,3 +1,5 @@
+{% import _self as macros %}
+{# -------------------------------------------------- #}
 {% macro printFormRow(var_name, variables, inputType = 'text', label ='', placeholder = '', description ='', required = false, rows = 3 ) %}
 	{% if label %} {% else %}{% set label = type %} {% endif %}
 	<div class="row form-row">
@@ -6,16 +8,16 @@
 			{% if inputType == 'textarea' %}
 				<textarea rows="{{ rows }}" placeholder="e.g. {{ placeholder }}" class="form-control" name="{{ var_name }}" {% if required == true  %}required {% endif %}>{{ attribute( variables, var_name ) is defined ? attribute( variables, var_name) }}</textarea>
 			{% else %}
-				<input placeholder="e.g. {{ placeholder }}" class="form-control" type="{{ inputType }}" value="{{ 
+				<input placeholder="e.g. {{ placeholder }}" class="form-control" type="{{ inputType }}" value="{{
 					attribute( variables, var_name ) is defined ? attribute( variables, var_name) }}" name="{{ var_name }}" {% if required == true  %}required {% endif %}/>
 			{% endif %}
 			{% if (description) %}
-				<div class="description font-13 text-muted">{{ description|raw }}</div>
+				<div class="description font-13 text">{{ description|raw }}</div>
 			{% endif %}
-		</div>		
+		</div>
 	</div>
 {% endmacro %}
-{% import _self as macros %}
+{# -------------------------------------------------- #}
 <div class="accordion pf2-item-block" id="main-accordion">
     <div class="col-12 form-section">
         <div class="row form-section-header" id="page-info-header">
@@ -28,7 +30,7 @@
                 {{ macros.printFormRow("name", variables, "text", "Item Name", "Awesome Item", "Name of your Item. Required",true)}}
                 {{ macros.printFormRow("itemflags", variables, "text", "Item Tags", "Alchemical, Bomb, Consumable", "Comma separated tag list", false)}}
                 {{ macros.printFormRow("bulk", variables, "text", "Bulk", "L", "How much bulk does this item cause?",false)}}
-                {{ macros.printFormRow("description", variables, "textarea", "Description", "This item can cause awe in everyone watching it.", "Description of your item.You can use WABB-Code here.",false)}}
+                {{ macros.printFormRow("description", variables, "textarea", "Description", "This item can cause awe in everyone watching it.", "Description of your item.You can use WA BBCode here.",false)}}
             </div>
             <div class="col-12 col-lg-6">
                 {{ macros.printFormRow("level", variables, "number", "Item Level", "2", "Level of your Item.",false)}}
@@ -47,11 +49,11 @@
         <div class="row collapse form-section-content" id="page-first-form" aria-labelledby="page-first-header" data-parent="#main-accordion">
             <div class="col-12 col-lg-6">
                 {{ macros.printFormRow("firsttype", variables, "text", "Type", "minor", "Type of enchantment. If you don't fill this in, the whole section won't appear within the sheet.",false)}}
-                {{ macros.printFormRow("firstprice", variables, "text", "Price", "10 gp", "Price of this item.", false)}}
+                {{ macros.printFormRow("firstprice", variables, "text", "Price", "100 gp", "Price of this item.", false)}}
             </div>
             <div class="col-12 col-lg-6">
-                {{ macros.printFormRow("firstlevel", variables, "number", "Level", "2", "Enchantment Level",false)}}
-                {{ macros.printFormRow("firsttext", variables, "textarea", "Description", "You gain a +1 awesomeness bonus on saving throws.", "Description of the item effect.You can use WABB-Code here.",false)}}
+                {{ macros.printFormRow("firstlevel", variables, "number", "Level", "4", "Enchantment Level",false)}}
+                {{ macros.printFormRow("firsttext", variables, "textarea", "Description", "You gain a +1 awesomeness bonus on saving throws.", "Description of the item effect.You can use WA BBCode here.",false)}}
             </div>
         </div>
     </div>
@@ -63,12 +65,12 @@
         </div>
         <div class="row collapse form-section-content" id="page-second-form" aria-labelledby="page-second-header" data-parent="#main-accordion">
             <div class="col-12 col-lg-6">
-                {{ macros.printFormRow("secondtype", variables, "text", "Type", "minor", "Type of enchantment. If you don't fill this in, the whole section won't appear within the sheet.",false)}}
-                {{ macros.printFormRow("secondprice", variables, "text", "Price", "10 gp", "Price of this item.", false)}}
+                {{ macros.printFormRow("secondtype", variables, "text", "Type", "lesser", "Type of enchantment. If you don't fill this in, the whole section won't appear within the sheet.",false)}}
+                {{ macros.printFormRow("secondprice", variables, "text", "Price", "360 gp", "Price of this item.", false)}}
             </div>
             <div class="col-12 col-lg-6">
-                {{ macros.printFormRow("secondlevel", variables, "number", "Level", "2", "Enchantment Level",false)}}
-                {{ macros.printFormRow("secondtext", variables, "textarea", "Description", "You gain a +1 awesomeness bonus on saving throws.", "Description of the item effect.You can use WABB-Code here.",false)}}
+                {{ macros.printFormRow("secondlevel", variables, "number", "Level", "7", "Enchantment Level",false)}}
+                {{ macros.printFormRow("secondtext", variables, "textarea", "Description", "You gain a +1 awesomeness bonus on saving throws.", "Description of the item effect.You can use WA BBCode here.",false)}}
             </div>
         </div>
     </div>
@@ -80,12 +82,12 @@
         </div>
         <div class="row collapse form-section-content" id="page-third-form" aria-labelledby="page-third-header" data-parent="#main-accordion">
             <div class="col-12 col-lg-6">
-                {{ macros.printFormRow("thirdtype", variables, "text", "Type", "minor", "Type of enchantment. If you don't fill this in, the whole section won't appear within the sheet.",false)}}
-                {{ macros.printFormRow("thirdprice", variables, "text", "Price", "10 gp", "Price of this item.", false)}}
+                {{ macros.printFormRow("thirdtype", variables, "text", "Type", "moderate", "Type of enchantment. If you don't fill this in, the whole section won't appear within the sheet.",false)}}
+                {{ macros.printFormRow("thirdprice", variables, "text", "Price", "1000 gp", "Price of this item.", false)}}
             </div>
             <div class="col-12 col-lg-6">
-                {{ macros.printFormRow("thirdlevel", variables, "number", "Level", "2", "Enchantment Level",false)}}
-                {{ macros.printFormRow("thirdtext", variables, "textarea", "Description", "You gain a +1 awesomeness bonus on saving throws.", "Description of the item effect.You can use WABB-Code here.",false)}}
+                {{ macros.printFormRow("thirdlevel", variables, "number", "Level", "10", "Enchantment Level",false)}}
+                {{ macros.printFormRow("thirdtext", variables, "textarea", "Description", "You gain a +1 awesomeness bonus on saving throws.", "Description of the item effect.You can use WA BBCode here.",false)}}
             </div>
         </div>
     </div>
@@ -97,12 +99,46 @@
         </div>
         <div class="row collapse form-section-content" id="page-fourth-form" aria-labelledby="page-fourth-header" data-parent="#main-accordion">
             <div class="col-12 col-lg-6">
-                {{ macros.printFormRow("fourthtype", variables, "text", "Type", "minor", "Type of enchantment. If you don't fill this in, the whole section won't appear within the sheet.",false)}}
-                {{ macros.printFormRow("fourthprice", variables, "text", "Price", "10 gp", "Price of this item.", false)}}
+                {{ macros.printFormRow("fourthtype", variables, "text", "Type", "greater", "Type of enchantment. If you don't fill this in, the whole section won't appear within the sheet.",false)}}
+                {{ macros.printFormRow("fourthprice", variables, "text", "Price", "3000 gp", "Price of this item.", false)}}
             </div>
             <div class="col-12 col-lg-6">
-                {{ macros.printFormRow("fourthlevel", variables, "number", "Level", "2", "Enchantment Level",false)}}
-                {{ macros.printFormRow("fourthtext", variables, "textarea", "Description", "You gain a +1 awesomeness bonus on saving throws.", "Description of the item effect.You can use WABB-Code here.",false)}}
+                {{ macros.printFormRow("fourthlevel", variables, "number", "Level", "13", "Enchantment Level",false)}}
+                {{ macros.printFormRow("fourthtext", variables, "textarea", "Description", "You gain a +1 awesomeness bonus on saving throws.", "Description of the item effect.You can use WA BBCode here.",false)}}
+            </div>
+        </div>
+    </div>
+    <div class="col-12 form-section">
+        <div class="row form-section-header" id="page-fifth-header">
+            <button class="col-12 btn btn-link pf-red-bg" type="button" data-toggle="collapse" data-target="#page-fifth-form" aria-expanded="true" aria-controls="collapseOne">
+                Fifth Type
+            </button>
+        </div>
+        <div class="row collapse form-section-content" id="page-fifth-form" aria-labelledby="page-fifth-header" data-parent="#main-accordion">
+            <div class="col-12 col-lg-6">
+                {{ macros.printFormRow("fifthtype", variables, "text", "Type", "major", "Type of enchantment. If you don't fill this in, the whole section won't appear within the sheet.",false)}}
+                {{ macros.printFormRow("fifthprice", variables, "text", "Price", "10000 gp", "Price of this item.", false)}}
+            </div>
+            <div class="col-12 col-lg-6">
+                {{ macros.printFormRow("fifthlevel", variables, "number", "Level", "16", "Enchantment Level",false)}}
+                {{ macros.printFormRow("fifthtext", variables, "textarea", "Description", "You gain a +1 awesomeness bonus on saving throws.", "Description of the item effect.You can use WA BBCode here.",false)}}
+            </div>
+        </div>
+    </div>
+    <div class="col-12 form-section">
+        <div class="row form-section-header" id="page-sixth-header">
+            <button class="col-12 btn btn-link pf-red-bg" type="button" data-toggle="collapse" data-target="#page-sixth-form" aria-expanded="true" aria-controls="collapseOne">
+                Sixth Type
+            </button>
+        </div>
+        <div class="row collapse form-section-content" id="page-sixth-form" aria-labelledby="page-sixth-header" data-parent="#main-accordion">
+            <div class="col-12 col-lg-6">
+                {{ macros.printFormRow("sixthtype", variables, "text", "Type", "supreme", "Type of enchantment. If you don't fill this in, the whole section won't appear within the sheet.",false)}}
+                {{ macros.printFormRow("sixthprice", variables, "text", "Price", "40000 gp", "Price of this item.", false)}}
+            </div>
+            <div class="col-12 col-lg-6">
+                {{ macros.printFormRow("sixthlevel", variables, "number", "Level", "19", "Enchantment Level",false)}}
+                {{ macros.printFormRow("sixthtext", variables, "textarea", "Description", "You gain a +1 awesomeness bonus on saving throws.", "Description of the item effect.You can use WA BBCode here.",false)}}
             </div>
         </div>
     </div>
