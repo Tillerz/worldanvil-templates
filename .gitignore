@@ -2,3 +2,6 @@
 \.project
 \.ignore/
 \.history/
+\.vscode/
+tools/backup/.settings
+log.log
